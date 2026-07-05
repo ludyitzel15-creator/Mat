@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WebQuest: Electromagnetismo en casa</title>
+
+  <style>
+    :root{
+      --azul:#0f3460;
+      --azul-claro:#1f7a8c;
+      --amarillo:#f9c74f;
+      --verde:#43aa8b;
+      --rojo:#e63946;
+      --fondo:#f4f9fb;
+      --texto:#1f2937;
+      --blanco:#ffffff;
+      --gris:#dbe4ea;
+      --sombra:0 10px 25px rgba(0,0,0,.12);
+      --radio:18px;
+    }
+
+    *{
+      box-sizing:border-box;
+    }
+
+    body{
+      margin:0;
+      font-family:Arial, Helvetica, sans-serif;
+      background:linear-gradient(135deg,#eaf6ff,#fff8dc);
+      color:var(--texto);
+      line-height:1.6;
+    }
+
+    header{
+      background:linear-gradient(135deg,var(--azul),var(--azul-claro));
+      color:white;
+      text-align:center;
+      padding:40px 20px;
+    }
+
+    header h1{
+      margin:0;
+      font-size:clamp(2rem,5vw,3.4rem);
+    }
+
+    header p{
+      max-width:900px;
+      margin:15px auto 0;
+      font-size:1.1rem;
+    }
+
+    .container{
+      max-width:1200px;
+      margin:auto;
+      padding:20px;
+    }
+
+    .tabs{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      justify-content:center;
+      margin:25px 0;
+    }
+
+    .tab-btn{
+      border:none;
+      background:white;
+      color:var(--azul);
+      padding:12px 16px;
+      border-radius:999px;
+      cursor:pointer;
+      font-weight:bold;
+      box-shadow:var(--sombra);
+      transition:.2s;
+    }
+
+    .tab-btn:hover,
+    .tab-btn.active{
+      background:var(--amarillo);
+      transform:translateY(-2px);
+    }
+
+    .tab-content{
+      display:none;
+      background:white;
+      border-radius:var(--radio);
+      box-shadow:var(--sombra);
+      padding:25px;
+      margin-bottom:30px;
+      animation:aparecer .3s ease;
+    }
+
+    .tab-content.active{
+      display:block;
+    }
+
+    @keyframes aparecer{
+      from{
+        opacity:0;
+        transform:translateY(10px);
+      }
+      to{
+        opacity:1;
+        transform:translateY(0);
+      }
+    }
+
+    h2{
+      color:var(--azul);
+      border-left:8px solid var(--amarillo);
+      padding-left:12px;
+      margin-top:0;
+    }
+
+    h3{
+      color:var(--azul-claro);
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+      gap:18px;
+    }
+
+    .card{
+      background:#f8fbff;
+      border:1px solid var(--gris);
+      border-radius:var(--radio);
+      padding:18px;
+      box-shadow:0 5px 12px rgba(0,0,0,.05);
+    }
+
+    .icon{
+      font-size:2rem;
+      display:block;
+      margin-bottom:8px;
+    }
+
+    .badge{
+      display:inline-block;
+      background:var(--amarillo);
+      color:#4a3410;
+      padding:5px 12px;
+      border-radius:999px;
+      font-weight:bold;
+      font-size:.9rem;
+      margin:5px 0;
+    }
+
+    ol li,
+    ul li{
+      margin-bottom:8px;
+    }
+
+    a{
+      color:var(--azul-claro);
+      font-weight:bold;
+      word-break:break-word;
+    }
+
+    table{
+      width:100%;
+      border-collapse:collapse;
+      margin-top:15px;
+      font-size:.92rem;
+    }
+
+    th,td{
+      border:1px solid var(--gris);
+      padding:10px;
+      vertical-align:top;
+    }
+
+    th{
+      background:var(--azul);
+      color:white;
+    }
+
+    tr:nth-child(even){
+      background:#f8fbff;
+    }
+
+    .upload-box{
+      border:3px dashed var(--azul-claro);
+      padding:25px;
+      border-radius:var(--radio);
+      text-align:center;
+      background:#edf7ff;
+    }
+
+    input[type="file"]{
+      margin-top:15px;
+      padding:10px;
+      background:white;
+      border-radius:10px;
+      width:100%;
+      max-width:420px;
+    }
+
+    .quiz-card{
+      background:#f8fbff;
+      border:1px solid var(--gris);
+      border-radius:var(--radio);
+      padding:18px;
+      margin-bottom:18px;
+    }
+
+    .option{
+      display:block;
+      margin:8px 0;
+      padding:10px;
+      background:white;
+      border:1px solid var(--gris);
+      border-radius:10px;
+      cursor:pointer;
+    }
+
+    .drag-area,
+    .drop-area{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      margin:12px 0;
+    }
+
+    .drag-item{
+      background:var(--amarillo);
+      padding:10px 14px;
+      border-radius:12px;
+      cursor:grab;
+      font-weight:bold;
+    }
+
+    .drop-zone{
+      min-height:65px;
+      min-width:190px;
+      flex:1;
+      border:2px dashed var(--azul-claro);
+      border-radius:12px;
+      padding:10px;
+      background:white;
+    }
+
+    select{
+      width:100%;
+      padding:10px;
+      border-radius:10px;
+      border:1px solid var(--gris);
+      margin-top:6px;
+    }
+
+    .check{
+      background:var(--verde);
+      color:white;
+      border:none;
+      padding:14px 22px;
+      border-radius:12px;
+      cursor:pointer;
+      font-weight:bold;
+      font-size:1rem;
+    }
+
+    .result{
+      margin-top:15px;
+      padding:15px;
+      border-radius:12px;
+      font-weight:bold;
+    }
+
+    .good{
+      background:#e8f8ec;
+      color:#1b5e20;
+    }
+
+    .bad{
+      background:#fdecec;
+      color:#8a1c1c;
+    }
+
+    footer{
+      text-align:center;
+      padding:25px;
+      background:var(--azul);
+      color:white;
+    }
+
+    @media(max-width:600px){
+      .tab-btn{
+        width:100%;
+      }
+
+      .tab-content{
+        padding:18px;
+      }
+
+      table{
+        font-size:.78rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h1>⚡ WebQuest: Electromagnetismo en casa</h1>
+  <p>
+    Proyecto individual para estudiantes de sexto grado. Investiga, experimenta y crea un video para descubrir cómo los electroimanes están presentes en la vida diaria.
+  </p>
+</header>
+
+<div class="container">
+
+  <nav class="tabs">
+    <button class="tab-btn active" onclick="openTab(event,'intro')">Introducción</button>
+    <button class="tab-btn" onclick="openTab(event,'objetivos')">Objetivos</button>
+    <button class="tab-btn" onclick="openTab(event,'tarea')">Tarea</button>
+    <button class="tab-btn" onclick="openTab(event,'proceso')">Proceso</button>
+    <button class="tab-btn" onclick="openTab(event,'experimento')">Experimento</button>
+    <button class="tab-btn" onclick="openTab(event,'recursos')">Recursos</button>
+    <button class="tab-btn" onclick="openTab(event,'evaluacion')">Evaluación</button>
+    <button class="tab-btn" onclick="openTab(event,'quiz')">Quiz</button>
+    <button class="tab-btn" onclick="openTab(event,'subida')">Subir video</button>
+    <button class="tab-btn" onclick="openTab(event,'conclusion')">Conclusión</button>
+  </nav>
+
+  <section id="intro" class="tab-content active">
+    <h2>1. Introducción</h2>
+
+    <div class="card">
+      <span class="icon">🏠⚡</span>
+      <p>
+        Imagina que en tu casa dejan de funcionar varios aparatos: el timbre, una bocina, una licuadora, un ventilador o la lavadora. Al investigar, descubres que muchos de ellos funcionan gracias a una relación invisible entre la electricidad y el magnetismo.
+      </p>
+
+      <p>
+        <strong>Problema auténtico:</strong> ¿Cómo puedes explicar, con ejemplos de tu propia casa, qué es un electroimán y por qué es importante en la vida cotidiana?
+      </p>
+
+      <p>
+        En esta WebQuest realizarás un proyecto individual. Tu misión será investigar, construir un electroimán casero, identificar aparatos que usen este principio y crear un video donde expliques lo aprendido con tus propias palabras.
+      </p>
+    </div>
+  </section>
+
+  <section id="objetivos" class="tab-content">
+    <h2>2. Objetivos de aprendizaje</h2>
+
+    <div class="grid">
+      <div class="card">
+        <span class="icon">🎯</span>
+        Explicar con tus propias palabras qué es un electroimán y cómo se relacionan la electricidad y el magnetismo.
+      </div>
+
+      <div class="card">
+        <span class="icon">🔍</span>
+        Identificar al menos tres aparatos del hogar que utilicen electroimanes o principios electromagnéticos.
+      </div>
+
+      <div class="card">
+        <span class="icon">🧪</span>
+        Construir un electroimán sencillo con materiales caseros y registrar observaciones sobre su funcionamiento.
+      </div>
+
+      <div class="card">
+        <span class="icon">🎥</span>
+        Crear un video de 2 a 4 minutos que comunique de forma clara los hallazgos de la investigación.
+      </div>
+
+      <div class="card">
+        <span class="icon">📚</span>
+        Consultar recursos digitales confiables y usarlos para fortalecer la explicación científica.
+      </div>
+    </div>
+  </section>
+
+  <section id="tarea" class="tab-content">
+    <h2>3. Tarea</h2>
+
+    <p>
+      Deberás crear un <strong>video individual de 2 a 4 minutos</strong> donde expliques qué es un electroimán y muestres ejemplos de aparatos de tu casa que utilizan este principio.
+    </p>
+
+    <div class="card">
+      <span class="icon">🎥</span>
+      <h3>Tu video debe incluir:</h3>
+
+      <ol>
+        <li>Saludo e introducción del tema.</li>
+        <li>Explicación con tus propias palabras: ¿qué es un electroimán?</li>
+        <li>Identificación de al menos tres aparatos de tu casa relacionados con electroimanes o electromagnetismo.</li>
+        <li>Explicación breve de cómo se relaciona cada aparato con el tema.</li>
+        <li>Demostración o explicación del experimento casero.</li>
+        <li>Reflexión individual final sobre la importancia del electromagnetismo.</li>
+      </ol>
+    </div>
+
+    <p>
+      <span class="badge">Producto final:</span> Video individual + experimento casero + quiz interactivo.
+    </p>
+  </section>
+
+  <section id="proceso" class="tab-content">
+    <h2>4. Proceso</h2>
+
+    <ol>
+      <li>
+        <strong>Observa tu entorno:</strong> revisa tu casa e identifica aparatos que funcionen con electricidad.
+      </li>
+
+      <li>
+        <strong>Investiga:</strong> consulta los recursos digitales incluidos en esta WebQuest y toma notas sobre electricidad, magnetismo y electroimanes.
+      </li>
+
+      <li>
+        <strong>Usa herramientas Web 2.0:</strong> puedes organizar tus ideas en Google Docs, Canva, Padlet, Presentaciones de Google o PowerPoint.
+      </li>
+
+      <li>
+        <strong>Usa Inteligencia Artificial generativa:</strong> puedes pedir apoyo a una IA para revisar si tu explicación es clara. Ejemplo de prompt:
+        <br>
+        <em>“Explícame qué es un electroimán para un estudiante de sexto grado y dame ejemplos de aparatos del hogar que usen electromagnetismo”.</em>
+      </li>
+
+      <li>
+        <strong>Verifica la información:</strong> compara la respuesta de la IA con los recursos confiables. No copies literalmente; explica con tus propias palabras.
+      </li>
+
+      <li>
+        <strong>Diseña tu guion:</strong> organiza tu video en cinco partes: introducción, explicación, ejemplos, experimento y reflexión final.
+      </li>
+
+      <li>
+        <strong>Realiza el experimento:</strong> construye un electroimán casero y registra qué sucede.
+      </li>
+
+      <li>
+        <strong>Graba tu video:</strong> usa celular, tableta o computadora. Cuida que se escuche bien, que haya buena luz y que tus ideas estén ordenadas.
+      </li>
+
+      <li>
+        <strong>Revisa antes de entregar:</strong> verifica que tu video cumpla con todos los puntos solicitados.
+      </li>
+
+      <li>
+        <strong>Sube tu video:</strong> utiliza el apartado “Subir video” o entrégalo por el medio indicado por tu docente.
+      </li>
+    </ol>
+  </section>
+
+  <section id="experimento" class="tab-content">
+    <h2>5. Experimento casero: Construye un electroimán</h2>
+
+    <div class="card">
+      <span class="icon">🧲</span>
+
+      <h3>Materiales</h3>
+      <ul>
+        <li>1 clavo grande de hierro.</li>
+        <li>Alambre de cobre delgado con recubrimiento.</li>
+        <li>1 pila AA o D.</li>
+        <li>Cinta adhesiva.</li>
+        <li>Clips, grapas o pequeños objetos metálicos.</li>
+      </ul>
+
+      <h3>Procedimiento</h3>
+      <ol>
+        <li>Enrolla el alambre alrededor del clavo, dejando libres los dos extremos.</li>
+        <li>Conecta un extremo del alambre al polo positivo de la pila y el otro al polo negativo.</li>
+        <li>Acerca el clavo a clips o grapas y observa qué sucede.</li>
+        <li>Desconecta la pila y vuelve a observar.</li>
+        <li>Prueba con más vueltas de alambre y compara si el electroimán atrae más objetos.</li>
+      </ol>
+
+      <h3>Medidas de seguridad</h3>
+      <p>
+        No mantengas conectado el alambre a la pila durante mucho tiempo porque puede calentarse. Realiza el experimento con supervisión de un adulto.
+      </p>
+
+      <h3>Registro de observaciones</h3>
+      <ul>
+        <li>¿Cuántos clips logró atraer tu electroimán?</li>
+        <li>¿Qué ocurrió al desconectar la pila?</li>
+        <li>¿Qué pasó cuando aumentaste las vueltas del alambre?</li>
+        <li>¿Por qué crees que el clavo se convirtió en un imán temporal?</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="recursos" class="tab-content">
+    <h2>6. Recursos</h2>
+
+    <div class="grid">
+      <div class="card">
+        <span class="icon">🎬</span>
+        <h3>Khan Academy</h3>
+        <p>
+          Khan Academy. (s. f.). <em>Descubrimiento del electromagnetismo</em>.
+        </p>
+        <a href="https://es.khanacademy.org/science/physics/discoveries/electromagnet/v/discovery-of-electromagnetism" target="_blank">
+          Abrir recurso
+        </a>
+      </div>
+
+      <div class="card">
+        <span class="icon">📘</span>
+        <h3>Fundación Endesa</h3>
+        <p>
+          Fundación Endesa. (s. f.). <em>¿Qué es el electromagnetismo?</em>
+        </p>
+        <a href="https://www.fundacionendesa.org/es/educacion/endesa-educa/recursos/que-es-el-electromagnetismo" target="_blank">
+          Abrir recurso
+        </a>
+      </div>
+
+      <div class="card">
+        <span class="icon">📺</span>
+        <h3>Smile and Learn</h3>
+        <p>
+          Smile and Learn. (s. f.). <em>Electromagnetismo para niños: ¿Qué es un electroimán?</em>
+        </p>
+        <a href="https://www.youtube.com/watch?v=55njQJ-EcV0" target="_blank">
+          Abrir video
+        </a>
+      </div>
+
+      <div class="card">
+        <span class="icon">🌐</span>
+        <h3>NeoK12</h3>
+        <p>
+          NeoK12. (s. f.). <em>Electromagnetism for Kids</em>. Recurso visual complementario.
+        </p>
+        <a href="https://www.neok12.com/Electromagnetism.htm" target="_blank">
+          Abrir recurso
+        </a>
+      </div>
+
+      <div class="card">
+        <span class="icon">🧪</span>
+        <h3>Fundación Endesa</h3>
+        <p>
+          Fundación Endesa. (2015). <em>Experimento sobre electromagnetismo: el electroimán</em>.
+        </p>
+        <a href="https://www.fundacionendesa.org/es/educacion/endesa-educa/blog/electromagnetismo-electroiman" target="_blank">
+          Abrir experimento
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section id="evaluacion" class="tab-content">
+    <h2>7. Evaluación: Rúbrica analítica</h2>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Criterio</th>
+          <th>Excelente</th>
+          <th>Bueno</th>
+          <th>Suficiente</th>
+          <th>Insuficiente</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr>
+          <td>Contextualización del problema</td>
+          <td>Relaciona claramente el electromagnetismo con aparatos reales de su casa y explica su importancia en la vida diaria.</td>
+          <td>Relaciona el tema con ejemplos cotidianos, aunque algunas explicaciones son generales.</td>
+          <td>Menciona ejemplos del hogar, pero explica poco su relación con el electromagnetismo.</td>
+          <td>No conecta el tema con situaciones reales o ejemplos de casa.</td>
+        </tr>
+
+        <tr>
+          <td>Precisión histórica</td>
+          <td>Incluye información correcta sobre descubrimientos o científicos relacionados con el electromagnetismo, como Oersted o Faraday.</td>
+          <td>Incluye al menos un dato histórico correcto, aunque poco desarrollado.</td>
+          <td>Menciona información histórica de forma general o incompleta.</td>
+          <td>No incluye información histórica o presenta datos incorrectos.</td>
+        </tr>
+
+        <tr>
+          <td>Autonomía y organización del proyecto</td>
+          <td>Realiza el proyecto individual de forma organizada, completa y demuestra responsabilidad en cada etapa.</td>
+          <td>Realiza la mayoría de las actividades con orden y cumple casi todos los pasos.</td>
+          <td>Cumple parcialmente con las actividades, pero requiere mayor organización.</td>
+          <td>No completa el proceso o entrega un trabajo desorganizado.</td>
+        </tr>
+
+        <tr>
+          <td>Diseño visual del video</td>
+          <td>El video es claro, creativo, ordenado, con buena iluminación, audio comprensible y apoyos visuales adecuados.</td>
+          <td>El video es claro, aunque podría mejorar en creatividad, audio o presentación visual.</td>
+          <td>El video se entiende parcialmente, pero presenta poco orden o escasos apoyos visuales.</td>
+          <td>El video es confuso, incompleto o difícil de comprender.</td>
+        </tr>
+
+        <tr>
+          <td>Explicación del experimento</td>
+          <td>Explica claramente materiales, procedimiento, resultados y relación del experimento con los electroimanes.</td>
+          <td>Explica el experimento y sus resultados, aunque falta mayor profundidad científica.</td>
+          <td>Muestra el experimento, pero explica poco lo que ocurrió.</td>
+          <td>No realiza el experimento o no logra explicar su funcionamiento.</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="quiz" class="tab-content">
+    <h2>8. Quiz interactivo autocorregible</h2>
+
+    <div class="quiz-card">
+      <h3>Selección múltiple</h3>
+
+      <p>1. ¿Qué necesita un electroimán para funcionar?</p>
+      <label class="option"><input type="radio" name="q1" value="a"> Agua y luz solar</label>
+      <label class="option"><input type="radio" name="q1" value="b"> Corriente eléctrica y un material conductor</label>
+      <label class="option"><input type="radio" name="q1" value="c"> Papel y plástico</label>
+
+      <p>2. ¿Cuál de estos objetos puede usar electromagnetismo?</p>
+      <label class="option"><input type="radio" name="q2" value="a"> Bocina</label>
+      <label class="option"><input type="radio" name="q2" value="b"> Vaso de vidrio</label>
+      <label class="option"><input type="radio" name="q2" value="c"> Cuaderno</label>
+
+      <p>3. ¿Qué sucede al desconectar la pila de un electroimán?</p>
+      <label class="option"><input type="radio" name="q3" value="a"> El magnetismo desaparece o disminuye mucho</label>
+      <label class="option"><input type="radio" name="q3" value="b"> Se vuelve más fuerte para siempre</label>
+      <label class="option"><input type="radio" name="q3" value="c"> Se convierte en plástico</label>
+    </div>
+
+    <div class="quiz-card">
+      <h3>Verdadero o falso</h3>
+
+      <p>4. Un electroimán es un imán temporal que funciona con corriente eléctrica.</p>
+      <label class="option"><input type="radio" name="q4" value="true"> Verdadero</label>
+      <label class="option"><input type="radio" name="q4" value="false"> Falso</label>
+
+      <p>5. Los electroimanes no tienen relación con la electricidad.</p>
+      <label class="option"><input type="radio" name="q5" value="true"> Verdadero</label>
+      <label class="option"><input type="radio" name="q5" value="false"> Falso</label>
+    </div>
+
+    <div class="quiz-card">
+      <h3>Arrastrar y soltar</h3>
+
+      <p>6. Arrastra cada elemento a su categoría correcta.</p>
+
+      <div class="drag-area">
+        <div class="drag-item" draggable="true" id="clip">Clip metálico</div>
+        <div class="drag-item" draggable="true" id="pila">Pila</div>
+      </div>
+
+      <div class="drop-area">
+        <div class="drop-zone" data-correct="clip">Objeto atraído</div>
+        <div class="drop-zone" data-correct="pila">Fuente de energía</div>
+      </div>
+
+      <p>7. Arrastra el concepto correcto.</p>
+
+      <div class="drag-area">
+        <div class="drag-item" draggable="true" id="bobina">Bobina</div>
+        <div class="drag-item" draggable="true" id="nucleo">Clavo de hierro</div>
+      </div>
+
+      <div class="drop-area">
+        <div class="drop-zone" data-correct="bobina">Alambre enrollado</div>
+        <div class="drop-zone" data-correct="nucleo">Núcleo ferromagnético</div>
+      </div>
+    </div>
+
+    <div class="quiz-card">
+      <h3>Relacionar columnas</h3>
+
+      <p>8. Oersted descubrió que:</p>
+      <select id="q6">
+        <option value="">Selecciona una opción</option>
+        <option value="a">La electricidad puede relacionarse con el magnetismo</option>
+        <option value="b">El agua produce electricidad</option>
+        <option value="c">Los imanes son de papel</option>
+      </select>
+
+      <p>9. Faraday se relaciona principalmente con:</p>
+      <select id="q7">
+        <option value="">Selecciona una opción</option>
+        <option value="a">La inducción electromagnética</option>
+        <option value="b">La fotosíntesis</option>
+        <option value="c">La evaporación del agua</option>
+      </select>
+    </div>
+
+    <button class="check" onclick="checkQuiz()">Revisar respuestas</button>
+    <div id="quizResult" class="result"></div>
+  </section>
+
+  <section id="subida" class="tab-content">
+    <h2>9. Subir video</h2>
+
+    <div class="upload-box">
+      <span class="icon">🎥⬆️</span>
+      <p>
+        Sube aquí tu video final. Recuerda que debe durar de 2 a 4 minutos e incluir explicación, ejemplos de casa y experimento.
+      </p>
+
+      <input type="file" id="videoUpload" accept="video/*" onchange="showFileName()">
+      <p id="fileName"></p>
+
+      <p>
+        <strong>Nota:</strong> Este botón permite seleccionar el archivo desde el dispositivo, pero para entregarlo oficialmente deberás enviarlo por el medio indicado por tu docente: Google Classroom, Drive, correo electrónico o formulario.
+      </p>
+    </div>
+  </section>
+
+  <section id="conclusion" class="tab-content">
+    <h2>10. Conclusión</h2>
+
+    <div class="card">
+      <span class="icon">💡</span>
+
+      <p>
+        Al terminar esta WebQuest, habrás descubierto que el electromagnetismo no es solo un tema de ciencias, sino una fuerza presente en muchos objetos que usamos todos los días.
+      </p>
+
+      <h3>Reflexión individual</h3>
+
+      <p>Responde en tu cuaderno o en un documento digital:</p>
+
+      <ul>
+        <li>¿Qué fue lo más interesante que aprendí sobre los electroimanes?</li>
+        <li>¿Qué aparato de mi casa me sorprendió descubrir que utiliza electromagnetismo?</li>
+        <li>¿Qué parte del proyecto me resultó más sencilla y cuál fue la más difícil?</li>
+        <li>¿Cómo se relaciona el electromagnetismo con tecnologías actuales como bocinas, motores, celulares, timbres o trenes?</li>
+        <li>¿Qué me gustaría seguir investigando sobre electricidad y magnetismo?</li>
+      </ul>
+
+      <p>
+        <strong>Reflexión final:</strong> Comprender el electromagnetismo nos permite observar la tecnología con otros ojos. Muchos aparatos que parecen comunes funcionan gracias a principios científicos que hacen posible la vida moderna.
+      </p>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  <p>WebQuest individual | Sexto grado | Electromagnetismo en casa</p>
+</footer>
+
+<script>
+  function openTab(event, tabId){
+    const contents = document.querySelectorAll('.tab-content');
+    const buttons = document.querySelectorAll('.tab-btn');
+
+    contents.forEach(content => content.classList.remove('active'));
+    buttons.forEach(button => button.classList.remove('active'));
+
+    document.getElementById(tabId).classList.add('active');
+    event.currentTarget.classList.add('active');
+  }
+
+  function showFileName(){
+    const fileInput = document.getElementById('videoUpload');
+    const fileName = document.getElementById('fileName');
+
+    if(fileInput.files.length > 0){
+      fileName.textContent = "Archivo seleccionado: " + fileInput.files[0].name;
+      fileName.style.color = "#1b5e20";
+      fileName.style.fontWeight = "bold";
+    }
+  }
+
+  let draggedItem = null;
+
+  document.querySelectorAll('.drag-item').forEach(item => {
+    item.addEventListener('dragstart', function(){
+      draggedItem = this;
+    });
+  });
+
+  document.querySelectorAll('.drop-zone').forEach(zone => {
+    zone.addEventListener('dragover', function(e){
+      e.preventDefault();
+    });
+
+    zone.addEventListener('drop', function(e){
+      e.preventDefault();
+
+      if(draggedItem){
+        this.appendChild(draggedItem);
+      }
+    });
+  });
+
+  function checkQuiz(){
+    let score = 0;
+    const total = 9;
+
+    const answers = {
+      q1:'b',
+      q2:'a',
+      q3:'a',
+      q4:'true',
+      q5:'false'
+    };
+
+    for(let q in answers){
+      const selected = document.querySelector(`input[name="${q}"]:checked`);
+      if(selected && selected.value === answers[q]){
+        score++;
+      }
+    }
+
+    document.querySelectorAll('.drop-zone').forEach(zone => {
+      const child = zone.querySelector('.drag-item');
+
+      if(child && child.id === zone.dataset.correct){
+        score++;
+      }
+    });
+
+    if(document.getElementById('q6').value === 'a'){
+      score++;
+    }
+
+    if(document.getElementById('q7').value === 'a'){
+      score++;
+    }
+
+    const result = document.getElementById('quizResult');
+    result.textContent = `Tu resultado es ${score} de ${total}.`;
+
+    if(score >= 7){
+      result.className = "result good";
+      result.textContent += " ¡Excelente trabajo científico!";
+    }else{
+      result.className = "result bad";
+      result.textContent += " Revisa los recursos y vuelve a intentarlo.";
+    }
+  }
+</script>
+
+</body>
+</html>
